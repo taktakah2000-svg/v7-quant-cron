@@ -1,26 +1,16 @@
 name: quant-tick
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
-
-concurrency:
-  group: quant-tick
-  cancel-in-progress: false
 
 jobs:
   tick:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Tick V7 Quant cloud every minute (REST API calls only, minimal CPU)
+      - name: Manual tick (cron-job.org is the primary 1-minute ticker)
         env:
           TICK_KEY: ${{ secrets.TICK_KEY }}
         run: |
-          for i in 1 2 3 4 5; do
-            echo "tick $i at $(date -u +%H:%M:%S)"
-            curl -sS --max-time 55 "https://v7-quant-live.vercel.app/api/quant/tick?key=${TICK_KEY}" || true
-            echo ""
-            if [ "$i" -lt 5 ]; then sleep 52; fi
-          done
+          curl -sS --max-time 55 "https://v7-quant-live.vercel.app/api/quant/tick?key=${TICK_KEY}" || true
+          echo ""
