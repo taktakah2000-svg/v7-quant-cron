@@ -1,0 +1,17 @@
+name: tick-0
+
+on:
+  schedule:
+    - cron: '0,5,10,15,20,25,30,35,40,45,50,55 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tick V7 Quant Cloud
+        run: |
+          curl -fsS --max-time 55 --retry 1 "https://v7-smart-bot.vercel.app/api/quant/tick?key=${{ secrets.TICK_KEY }}" || true
